@@ -1,0 +1,4 @@
+module_stt = "Speech to text"
+mt_stt_status = "Speech recognition status"
+md_stt_status = "Read the shared and SIP speech worker status."
+msg_stt_status = "%s"
