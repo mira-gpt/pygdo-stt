@@ -1,7 +1,7 @@
 import asyncio
 
 from gdo.base.Method import Method
-from gdo.stt.daemon import inspect_socket, service_socket
+from gdo.audio.stt_services import PROFILES, inspect_socket, service_socket
 
 
 class status(Method):
@@ -22,4 +22,4 @@ class status(Method):
                     f"queued={report.get('queued', 'unknown')}; last_success={seen}")
 
         return self.reply('msg_stt_status', (' | '.join(
-            await asyncio.gather(line('shared'), line('sip'))),))
+            await asyncio.gather(*(line(profile) for profile in PROFILES))),))
